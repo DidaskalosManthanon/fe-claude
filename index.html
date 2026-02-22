@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fonction Exponentielle — Première</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --gold: #e3b341;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --border: #30363d;
+    --card: #161b22;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+    overflow: hidden;
+  }
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.18;
+  }
+  .hero-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    background: rgba(88,166,255,0.1);
+    border: 1px solid rgba(88,166,255,0.25);
+    padding: 0.3rem 1rem;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+    position: relative; z-index:1;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    position: relative; z-index:1;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text2);
+    max-width: 520px;
+    margin: 1rem auto 2.5rem;
+    position: relative; z-index:1;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    position: relative; z-index:1;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text2);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .hero-nav a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(88,166,255,0.06);
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-tag span {
+    color: var(--accent);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin: 2rem 0 0.8rem;
+    color: var(--gold);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+  }
+  .card.accent-blue { border-left: 3px solid var(--accent); }
+  .card.accent-green { border-left: 3px solid var(--accent2); }
+  .card.accent-red { border-left: 3px solid var(--accent3); }
+  .card.accent-purple { border-left: 3px solid var(--accent4); }
+  .card.accent-gold { border-left: 3px solid var(--gold); }
+
+  .formula-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-size: 1.05rem;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .proof-toggle {
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent4);
+    border: 1px solid rgba(210,168,255,0.25);
+    background: rgba(210,168,255,0.06);
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    margin-top: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s;
+  }
+  .proof-toggle:hover { background: rgba(210,168,255,0.12); }
+  .proof-content {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(210,168,255,0.04);
+    border-radius: 8px;
+    border: 1px solid rgba(210,168,255,0.15);
+    font-size: 0.95rem;
+  }
+  .proof-content.open { display: block; animation: fadeIn 0.3s ease; }
+
+  /* TOOL PANELS */
+  .tool-panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .tool-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .tool-title::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  label { font-size: 0.88rem; color: var(--text2); display: block; margin-bottom: 0.3rem; }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+    margin: 0.3rem 0;
+  }
+  input[type=number] {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    width: 100px;
+  }
+  .val-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  canvas {
+    width: 100%;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: block;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:580px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* TABLEAU */
+  .variation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.88rem;
+    margin: 1rem 0;
+  }
+  .variation-table td, .variation-table th {
+    border: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    text-align: center;
+  }
+  .variation-table th { background: var(--bg3); color: var(--text2); font-weight: 400; }
+  .arrow-up { color: var(--accent2); font-size: 1.3rem; }
+  .arrow-right { color: var(--text2); }
+
+  /* EULER */
+  .euler-output {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--accent2);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 0.8rem;
+  }
+
+  /* QCM */
+  .qcm-container { margin-top: 1rem; }
+  .qcm-question-text {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--bg3);
+    border-radius: 8px;
+  }
+  .qcm-options { display: grid; gap: 0.5rem; }
+  .qcm-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .qcm-btn:hover { border-color: var(--accent); background: rgba(88,166,255,0.06); }
+  .qcm-btn.correct { border-color: var(--accent2); background: rgba(63,185,80,0.1); color: var(--accent2); }
+  .qcm-btn.wrong { border-color: var(--accent3); background: rgba(247,129,102,0.1); color: var(--accent3); }
+  .qcm-feedback { margin-top: 0.8rem; font-size: 0.9rem; padding: 0.7rem; border-radius: 6px; }
+  .qcm-feedback.ok { background: rgba(63,185,80,0.1); color: var(--accent2); }
+  .qcm-feedback.ko { background: rgba(247,129,102,0.1); color: var(--accent3); }
+  .qcm-nav { display: flex; gap: 0.8rem; align-items: center; margin-top: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .btn-primary { background: var(--accent); color: #000; font-weight: 600; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text2); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .score-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--gold);
+    background: rgba(227,179,65,0.1);
+    border: 1px solid rgba(227,179,65,0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 99px;
+  }
+  .timer-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text2);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+  }
+  .contact-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-card .icon { font-size: 1.5rem; }
+  .contact-card .label { font-size: 0.78rem; font-family: 'DM Mono', monospace; color: var(--text2); }
+  .contact-card .title { font-size: 0.9rem; font-weight: 500; }
+
+  .footer-text {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text2);
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* chip */
+  .chip {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin: 0 0.15rem;
+  }
+  .chip-blue { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .chip-green { background: rgba(63,185,80,0.15); color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-badge">Première · Mathématiques · Analyse</div>
+  <h1>La fonction<br><em>exponentielle</em></h1>
+  <p class="hero-sub">Définition, propriétés, visualisation et algorithmes — programme officiel 2021.</p>
+  <nav class="hero-nav">
+    <a href="#definition">01 Définition</a>
+    <a href="#proprietes">02 Propriétés</a>
+    <a href="#variations">03 Variations</a>
+    <a href="#graphiques">04 Graphiques</a>
+    <a href="#suites">05 Suites</a>
+    <a href="#modeles">06 Modélisation</a>
+    <a href="#euler">07 Euler</a>
+    <a href="#approfondissement">08 Approfondissement</a>
+    <a href="#qcm">09 QCM</a>
+    <a href="#contact">10 Contact</a>
+  </nav>
+</div>
+
+<!-- 01 DÉFINITION -->
+<section id="definition">
+  <div class="section-tag"><span>01</span> — Définition</div>
+  <h2>Définition de la fonction exponentielle</h2>
+
+  <div class="card accent-blue">
+    <h3 style="margin-top:0;color:var(--accent)">Définition fondamentale</h3>
+    <p>La <strong>fonction exponentielle</strong>, notée \(\exp\), est l'unique fonction dérivable sur \(\mathbb{R}\) vérifiant :</p>
+    <div class="formula-box">
+      \[\exp' = \exp \quad \text{et} \quad \exp(0) = 1\]
+    </div>
+    <p style="font-size:0.9rem;color:var(--text2)">L'existence et l'unicité d'une telle fonction sont admises en classe de Première.</p>
+  </div>
+
+  <h3>Le nombre \(e\)</h3>
+  <p>On définit le nombre \(e = \exp(1)\). On a :</p>
+  <div class="formula-box">\[e \approx 2{,}71828182845\ldots\]</div>
+  <p>Pour tout réel \(x\), on note indifféremment \(\exp(x)\) ou \(e^x\). Les règles de calcul des puissances s'étendent naturellement.</p>
+
+  <div class="card accent-gold">
+    <p><strong>Conséquence immédiate :</strong> puisque \(\exp'(x) = \exp(x) > 0\) pour tout \(x\), la fonction exponentielle est <em>strictement croissante</em> sur \(\mathbb{R}\).</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-title">Approximation de \(e\) via \(\left(1+\frac{1}{n}\right)^n\)</div>
+    <label>Valeur de \(n\) : <span class="val-display" id="nVal">10</span></label>
+    <input type="range" id="nSlider" min="1" max="10000" value="10" oninput="updateE()">
+    <p style="margin-top:0.8rem;font-size:0.9rem;">
+      \(\left(1+\dfrac{1}{n}\right)^n = \) <span class="val-display" id="eApprox">—</span>
+      <br><span style="color:var(--text2);font-size:0.82rem;margin-top:0.3rem;display:inline-block">Valeur exacte : \(e \approx 2{,}718281828\ldots\)</span>
+    </p>
+  </div>
+
+  <button class="proof-toggle" onclick="toggleProof('proof-unicite')">▶ Démonstration — Unicité de exp</button>
+  <div class="proof-content" id="proof-unicite">
+    <p>Soit \(f\) une fonction dérivable sur \(\mathbb{R}\) telle que \(f' = f\) et \(f(0)=1\). Posons \(g(x) = f(x)\cdot e^{-x}\).</p>
+    <p>Alors \(g'(x) = f'(x)e^{-x} - f(x)e^{-x} = f(x)e^{-x} - f(x)e^{-x} = 0\).</p>
+    <p>Donc \(g\) est constante sur \(\mathbb{R}\). Or \(g(0) = f(0)\cdot e^0 = 1\).</p>
+    <p>Donc \(g(x) = 1\) pour tout \(x\), c'est-à-dire \(f(x) = e^x\). <strong>\(\blacksquare\)</strong></p>
+  </div>
+</section>
+
+<!-- 02 PROPRIÉTÉS -->
+<section id="proprietes">
+  <div class="section-tag"><span>02</span> — Propriétés algébriques</div>
+  <h2>Propriétés de la fonction exponentielle</h2>
+
+  <div class="grid-2">
+    <div class="card accent-green">
+      <div class="formula-box" style="font-size:0.95rem;">\[e^{x+y} = e^x \cdot e^y\]</div>
+      <p style="font-size:0.88rem;">Relation fonctionnelle principale</p>
+    </div>
+    <div class="card accent-green">
+      <div class="formula-box" style="font-size:0.95rem;">\[e^x \cdot e^{-x} = 1\]</div>
+      <p style="font-size:0.88rem;">Cas particulier avec \(y = -x\)</p>
+    </div>
+    <div class="card accent-blue">
+      <div class="formula-box" style="font-size:0.95rem;">\[e^{-x} = \frac{1}{e^x}\]</div>
+      <p style="font-size:0.88rem;">Passage à l'inverse</p>
+    </div>
+    <div class="card accent-blue">
+      <div class="formula-box" style="font-size:0.95rem;">\[e^{x-y} = \frac{e^x}{e^y}\]</div>
+      <p style="font-size:0.88rem;">Différence des exposants</p>
+    </div>
+    <div class="card accent-purple">
+      <div class="formula-box" style="font-size:0.95rem;">\[(e^x)^n = e^{nx}\]</div>
+      <p style="font-size:0.88rem;">Pour tout entier \(n \in \mathbb{Z}\)</p>
+    </div>
+    <div class="card accent-gold">
+      <div class="formula-box" style="font-size:0.95rem;">\[e^x > 0 \text{ pour tout } x \in \mathbb{R}\]</div>
+      <p style="font-size:0.88rem;">La fonction exponentielle est <strong>strictement positive</strong></p>
+    </div>
+  </div>
+
+  <button class="proof-toggle" onclick="toggleProof('proof-fonc')">▶ Démonstration — \(e^{x+y} = e^x \cdot e^y\)</button>
+  <div class="proof-content" id="proof-fonc">
+    <p>Fixons \(y \in \mathbb{R}\). Posons \(h(x) = e^{x+y}\). Alors \(h'(x) = e^{x+y} = h(x)\).</p>
+    <p>Posons également \(k(x) = e^x \cdot e^y\). Alors \(k'(x) = e^x \cdot e^y = k(x)\).</p>
+    <p>\(h\) et \(k\) vérifient toutes deux \(f' = f\). Or \(h(0) = e^y = k(0)\).</p>
+    <p>Par unicité de la fonction exponentielle, \(h = k\), soit \(e^{x+y} = e^x e^y\). <strong>\(\blacksquare\)</strong></p>
+  </div>
+
+  <h3>Outil — Transformations d'expressions</h3>
+  <div class="tool-panel">
+    <div class="tool-title">Simplificateur d'expressions exponentielles</div>
+    <p style="font-size:0.88rem;color:var(--text2);margin-bottom:1rem">Entrez deux réels \(a\) et \(b\) pour visualiser les propriétés :</p>
+    <div class="grid-2">
+      <div><label>Valeur de \(a\) :</label><input type="number" id="propA" value="2" step="0.5" oninput="updateProps()"></div>
+      <div><label>Valeur de \(b\) :</label><input type="number" id="propB" value="3" step="0.5" oninput="updateProps()"></div>
+    </div>
+    <div id="propResults" style="margin-top:1rem;font-size:0.9rem;line-height:2;"></div>
+  </div>
+</section>
+
+<!-- 03 VARIATIONS -->
+<section id="variations">
+  <div class="section-tag"><span>03</span> — Signe et variations</div>
+  <h2>Signe et sens de variation</h2>
+
+  <div class="card accent-green">
+    <h3 style="margin-top:0;color:var(--accent2)">Tableau de variations</h3>
+    <table class="variation-table">
+      <tr>
+        <th>\(x\)</th>
+        <td>\(-\infty\)</td>
+        <td style="width:200px"></td>
+        <td>\(+\infty\)</td>
+      </tr>
+      <tr>
+        <th>\(e^x > 0\)</th>
+        <td colspan="3" style="color:var(--accent2)">+ + + + + + + + + +</td>
+      </tr>
+      <tr>
+        <th>Variations de \(e^x\)</th>
+        <td style="font-size:0.8rem;color:var(--text2)">\(0^+\)</td>
+        <td class="arrow-up">↗</td>
+        <td style="font-size:0.8rem;color:var(--text2)">\(+\infty\)</td>
+      </tr>
+    </table>
+    <p style="font-size:0.88rem;margin-top:0.8rem;color:var(--text2)">La fonction exponentielle est <strong>strictement positive</strong> et <strong>strictement croissante</strong> sur \(\mathbb{R}\).</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card accent-blue">
+      <h3 style="margin-top:0;color:var(--accent)">Limites</h3>
+      <div class="formula-box" style="font-size:0.92rem;">\[\lim_{x \to +\infty} e^x = +\infty\]</div>
+      <div class="formula-box" style="font-size:0.92rem;">\[\lim_{x \to -\infty} e^x = 0\]</div>
+    </div>
+    <div class="card accent-purple">
+      <h3 style="margin-top:0;color:var(--accent4)">Valeurs remarquables</h3>
+      <div style="font-family:'DM Mono',monospace;font-size:0.88rem;line-height:2.2;">
+        <div>\(e^0 = 1\)</div>
+        <div>\(e^1 \approx 2{,}718\)</div>
+        <div>\(e^{-1} \approx 0{,}368\)</div>
+        <div>\(e^2 \approx 7{,}389\)</div>
+        <div>\(e^{-2} \approx 0{,}135\)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 GRAPHIQUES -->
+<section id="graphiques">
+  <div class="section-tag"><span>04</span> — Représentation graphique</div>
+  <h2>Courbe représentative</h2>
+
+  <div class="tool-panel">
+    <div class="tool-title">Graphe interactif de \(t \mapsto e^{kt}\) et \(t \mapsto e^{-kt}\)</div>
+    <label>Valeur de \(k\) : <span class="val-display" id="kVal">1.0</span></label>
+    <input type="range" id="kSlider" min="0.1" max="3" step="0.1" value="1" oninput="drawExpGraph()">
+    <div style="margin-top:0.5rem;">
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;margin-right:1.2rem">
+        <input type="checkbox" id="showExp" checked onchange="drawExpGraph()"> <span style="color:var(--accent)">● \(e^{kt}\)</span>
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;margin-right:1.2rem">
+        <input type="checkbox" id="showDecay" checked onchange="drawExpGraph()"> <span style="color:var(--accent3)">● \(e^{-kt}\)</span>
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer">
+        <input type="checkbox" id="showBase" checked onchange="drawExpGraph()"> <span style="color:var(--gold)">● \(e^{x}\) (référence)</span>
+      </label>
+    </div>
+    <canvas id="expCanvas" height="360" style="margin-top:1rem;cursor:crosshair"></canvas>
+    <div id="canvasInfo" style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--text2);margin-top:0.4rem;height:1.2em;"></div>
+  </div>
+</section>
+
+<!-- 05 SUITES GÉOMÉTRIQUES -->
+<section id="suites">
+  <div class="section-tag"><span>05</span> — Suites géométriques</div>
+  <h2>La suite \(\left(e^{na}\right)\) est géométrique</h2>
+
+  <div class="card accent-gold">
+    <h3 style="margin-top:0;color:var(--gold)">Propriété</h3>
+    <p>Pour tout réel \(a\), la suite \((u_n)\) définie par \(u_n = e^{na}\) est une <strong>suite géométrique</strong> de raison \(q = e^a\) et de premier terme \(u_0 = 1\).</p>
+    <div class="formula-box">\[u_{n+1} = e^{(n+1)a} = e^{na} \cdot e^a = u_n \cdot e^a\]</div>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-title">Visualisation de la suite géométrique \((e^{na})\)</div>
+    <div class="grid-2">
+      <div>
+        <label>Valeur de \(a\) : <span class="val-display" id="suiteAVal">0.5</span></label>
+        <input type="range" id="suiteASlider" min="-1.5" max="1.5" step="0.1" value="0.5" oninput="updateSuite()">
+      </div>
+      <div>
+        <label>Nombre de termes \(N\) : <span class="val-display" id="suiteNVal">8</span></label>
+        <input type="range" id="suiteNSlider" min="3" max="15" step="1" value="8" oninput="updateSuite()">
+      </div>
+    </div>
+    <canvas id="suiteCanvas" height="280" style="margin-top:1rem;"></canvas>
+    <div id="suiteInfo" style="font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--text2);margin-top:0.6rem;"></div>
+  </div>
+</section>
+
+<!-- 06 MODÉLISATION -->
+<section id="modeles">
+  <div class="section-tag"><span>06</span> — Modélisation</div>
+  <h2>Modèles exponentiels</h2>
+  <p style="margin-bottom:1.5rem">La fonction exponentielle modélise les phénomènes de <strong>croissance</strong> et de <strong>décroissance</strong> à taux constant.</p>
+
+  <div class="grid-2">
+    <div class="card accent-green">
+      <h3 style="margin-top:0;color:var(--accent2)">Capital à taux fixe</h3>
+      <p style="font-size:0.9rem">Un capital \(C_0\) placé à un taux annuel \(t\) donne au bout de \(n\) années :</p>
+      <div class="formula-box" style="font-size:0.9rem;">\[C_n = C_0 \cdot (1+t)^n\]</div>
+      <p style="font-size:0.88rem;color:var(--text2)">Pour des taux continus : \(C(t) = C_0 \cdot e^{rt}\)</p>
+    </div>
+    <div class="card accent-red">
+      <h3 style="margin-top:0;color:var(--accent3)">Décroissance radioactive</h3>
+      <p style="font-size:0.9rem">La masse d'un élément radioactif évolue selon :</p>
+      <div class="formula-box" style="font-size:0.9rem;">\[m(t) = m_0 \cdot e^{-\lambda t}\]</div>
+      <p style="font-size:0.88rem;color:var(--text2)">où \(\lambda > 0\) est la constante de décroissance.</p>
+    </div>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-title">Simulateur — Capital à taux continu</div>
+    <div class="grid-2">
+      <div>
+        <label>Capital initial \(C_0\) (€) :</label>
+        <input type="number" id="capital0" value="1000" step="100" oninput="updateCapital()">
+      </div>
+      <div>
+        <label>Taux annuel \(r\) (%) : <span class="val-display" id="tauxVal">3</span>%</label>
+        <input type="range" id="tauxSlider" min="0.1" max="15" step="0.1" value="3" oninput="updateCapital()">
+      </div>
+    </div>
+    <canvas id="capitalCanvas" height="260" style="margin-top:1rem;"></canvas>
+    <div id="capitalInfo" style="font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--text2);margin-top:0.5rem;"></div>
+  </div>
+
+  <div class="tool-panel" style="margin-top:1rem;">
+    <div class="tool-title">Simulateur — Décroissance radioactive</div>
+    <div class="grid-2">
+      <div>
+        <label>Masse initiale \(m_0\) (g) :</label>
+        <input type="number" id="masse0" value="100" step="10" oninput="updateRadio()">
+      </div>
+      <div>
+        <label>Demi-vie \(T_{1/2}\) (années) : <span class="val-display" id="demivieVal">10</span></label>
+        <input type="range" id="demivieSlider" min="1" max="50" step="1" value="10" oninput="updateRadio()">
+      </div>
+    </div>
+    <canvas id="radioCanvas" height="260" style="margin-top:1rem;"></canvas>
+    <div id="radioInfo" style="font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--text2);margin-top:0.5rem;"></div>
+  </div>
+</section>
+
+<!-- 07 EULER -->
+<section id="euler">
+  <div class="section-tag"><span>07</span> — Algorithme</div>
+  <h2>Construction par la méthode d'Euler</h2>
+
+  <div class="card accent-purple">
+    <h3 style="margin-top:0;color:var(--accent4)">Principe</h3>
+    <p>Puisque \(\exp' = \exp\), on peut approcher la courbe de l'exponentielle par une suite de segments de droites tangentes : c'est la <strong>méthode d'Euler</strong>.</p>
+    <div class="formula-box">\[y_{n+1} = y_n + h \cdot y_n = y_n(1 + h)\]</div>
+    <p style="font-size:0.88rem;color:var(--text2)">avec \(h\) le pas et \(y_0 = 1\) (car \(\exp(0)=1\)).</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-title">Simulation d'Euler — Construction de exp</div>
+    <div class="grid-2">
+      <div>
+        <label>Pas \(h\) : <span class="val-display" id="eulerHVal">0.2</span></label>
+        <input type="range" id="eulerH" min="0.05" max="0.5" step="0.05" value="0.2" oninput="runEuler()">
+      </div>
+      <div>
+        <label>Intervalle \([0, b]\) : <span class="val-display" id="eulerBVal">3</span></label>
+        <input type="range" id="eulerB" min="1" max="5" step="0.5" value="3" oninput="runEuler()">
+      </div>
+    </div>
+    <canvas id="eulerCanvas" height="300" style="margin-top:1rem;"></canvas>
+    <div style="margin-top:0.8rem;">
+      <p style="font-size:0.85rem;color:var(--text2)">Valeurs approchées par Euler :</p>
+      <div class="euler-output" id="eulerOutput"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 APPROFONDISSEMENT -->
+<section id="approfondissement">
+  <div class="section-tag"><span>08</span> — Approfondissements</div>
+  <h2>Approfondissements</h2>
+
+  <div class="card accent-blue">
+    <h3 style="margin-top:0;color:var(--accent)">Strictement positive et croissante</h3>
+    <p>Puisque \(\exp'(x) = \exp(x)\), démontrons que \(\exp(x) > 0\) pour tout \(x\).</p>
+    <button class="proof-toggle" onclick="toggleProof('proof-pos')">▶ Voir la démonstration</button>
+    <div class="proof-content" id="proof-pos">
+      <p>Supposons qu'il existe \(x_0 \in \mathbb{R}\) tel que \(\exp(x_0) \leq 0\).</p>
+      <p>On sait que \(\exp(0) = 1 > 0\). Par le théorème des valeurs intermédiaires, il existerait \(c\) entre \(0\) et \(x_0\) tel que \(\exp(c) = 0\).</p>
+      <p>Mais alors \(\exp(c)\cdot\exp(-c) = 0\), ce qui contredit \(\exp(c)\cdot\exp(-c) = \exp(0) = 1\). Contradiction.</p>
+      <p>Donc \(\exp(x) > 0\) pour tout \(x \in \mathbb{R}\). La croissance stricte découle de \(\exp' = \exp > 0\). <strong>\(\blacksquare\)</strong></p>
+    </div>
+  </div>
+
+  <div class="card accent-purple">
+    <h3 style="margin-top:0;color:var(--accent4)">Comparaison avec les puissances et logarithme</h3>
+    <p>Pour tout entier \(n \geq 1\) :</p>
+    <div class="formula-box">\[\lim_{x \to +\infty} \frac{e^x}{x^n} = +\infty \qquad \lim_{x \to +\infty} \frac{\ln x}{x^n} = 0\]</div>
+    <p style="font-size:0.88rem;color:var(--text2)">L'exponentielle "croît plus vite" que toute puissance.</p>
+  </div>
+
+  <div class="card accent-gold">
+    <h3 style="margin-top:0;color:var(--gold)">Lien avec le logarithme naturel</h3>
+    <p>La fonction \(\ln\) est la réciproque de \(\exp\) :</p>
+    <div class="formula-box">\[\ln(e^x) = x \quad \text{et} \quad e^{\ln(x)} = x \text{ (pour } x > 0\text{)}\]</div>
+  </div>
+</section>
+
+<!-- 09 QCM -->
+<section id="qcm">
+  <div class="section-tag"><span>09</span> — S'entraîner</div>
+  <h2>QCM interactif</h2>
+
+  <div class="tool-panel">
+    <div class="qcm-container">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+        <span class="score-badge" id="qcmScore">Score : 0 / 0</span>
+        <span class="timer-display" id="qcmTimer">⏱ 00:00</span>
+      </div>
+      <div class="qcm-question-text" id="qcmQuestion">Chargement...</div>
+      <div class="qcm-options" id="qcmOptions"></div>
+      <div id="qcmFeedback"></div>
+      <div class="qcm-nav">
+        <button class="btn btn-primary" id="qcmNext" onclick="nextQcm()" style="display:none">Question suivante →</button>
+        <button class="btn btn-ghost" onclick="resetQcm()">↻ Nouveau QCM</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CONTACT -->
+<section id="contact">
+  <div class="section-tag"><span>10</span> — Contact & Ressources</div>
+  <h2>Prendre rendez-vous</h2>
+  <div class="contact-grid">
+    <a class="contact-card" href="https://forms.gle/JEVVRr9GfTMru5mM8" target="_blank">
+      <div class="icon">📋</div>
+      <div class="label">Formulaire</div>
+      <div class="title">Google Forms</div>
+    </a>
+    <a class="contact-card" href="https://calendly.com/didaskalosmanthanon/30min" target="_blank">
+      <div class="icon">🎓</div>
+      <div class="label">Élèves — 30 min</div>
+      <div class="title">Calendly</div>
+    </a>
+    <a class="contact-card" href="https://calendly.com/didaskalosmanthanon/appel-pro-formation-ou-collaboration-45-min" target="_blank">
+      <div class="icon">👨‍🏫</div>
+      <div class="label">Profs & formateurs — 45 min</div>
+      <div class="title">Calendly</div>
+    </a>
+    <a class="contact-card" href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank">
+      <div class="icon">👨‍👩‍👧</div>
+      <div class="label">Parents — 15 min</div>
+      <div class="title">Calendly</div>
+    </a>
+  </div>
+</section>
+
+<div class="footer-text">
+  Fonction exponentielle · Première · Programme officiel 2021 · Éduscol
+</div>
+
+<script>
+// ============================================================
+// HERO CANVAS — animated exponential curve
+// ============================================================
+(function(){
+  const c = document.getElementById('heroCanvas');
+  const ctx = c.getContext('2d');
+  let W, H, t=0;
+  function resize(){ W=c.width=c.offsetWidth; H=c.height=c.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // Draw e^x curve
+    ctx.beginPath();
+    ctx.strokeStyle='#58a6ff';
+    ctx.lineWidth=2;
+    for(let px=0;px<=W;px++){
+      const x = (px/W)*8-6;
+      const y = H - (Math.exp(x+Math.sin(t*0.3)*0.3)/Math.exp(2+0.3))*H*0.7 - 20;
+      px===0 ? ctx.moveTo(px,y) : ctx.lineTo(px,y);
+    }
+    ctx.stroke();
+    // e^-x
+    ctx.beginPath();
+    ctx.strokeStyle='#f78166';
+    ctx.lineWidth=1.5;
+    for(let px=0;px<=W;px++){
+      const x = (px/W)*8-6;
+      const y = H - (Math.exp(-x+Math.sin(t*0.3+1)*0.2)/Math.exp(6))*H*1.5 - 20;
+      px===0 ? ctx.moveTo(px,y) : ctx.lineTo(px,y);
+    }
+    ctx.stroke();
+    t+=0.02;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ============================================================
+// PROOF TOGGLES
+// ============================================================
+function toggleProof(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  const btn = el.previousElementSibling;
+  btn.textContent = (el.classList.contains('open') ? '▼ ' : '▶ ') + btn.textContent.slice(2);
+  if(el.classList.contains('open')) MathJax.typesetPromise([el]);
+}
+
+// ============================================================
+// APPROX e
+// ============================================================
+function updateE(){
+  const n = +document.getElementById('nSlider').value;
+  document.getElementById('nVal').textContent = n.toLocaleString('fr-FR');
+  const val = Math.pow(1 + 1/n, n);
+  document.getElementById('eApprox').textContent = val.toFixed(9);
+}
+updateE();
+
+// ============================================================
+// PROPERTIES
+// ============================================================
+function updateProps(){
+  const a = +document.getElementById('propA').value;
+  const b = +document.getElementById('propB').value;
+  const ea = Math.exp(a), eb = Math.exp(b);
+  const div = document.getElementById('propResults');
+  div.innerHTML = `
+    <div>\\(e^{${a}} \\approx ${ea.toFixed(5)}\\)</div>
+    <div>\\(e^{${b}} \\approx ${eb.toFixed(5)}\\)</div>
+    <div>\\(e^{${a}} \\cdot e^{${b}} = e^{${a+b}} \\approx ${(ea*eb).toFixed(5)}\\) (vérifié : \\(e^{${a+b}} \\approx ${Math.exp(a+b).toFixed(5)}\\))</div>
+    <div>\\(e^{${a}} / e^{${b}} = e^{${a-b}} \\approx ${(ea/eb).toFixed(5)}\\) (vérifié : \\(e^{${a-b}} \\approx ${Math.exp(a-b).toFixed(5)}\\))</div>
+    <div>\\(e^{-${a}} \\approx ${Math.exp(-a).toFixed(5)}\\) et \\(e^{${a}} \\cdot e^{-${a}} = ${(ea*Math.exp(-a)).toFixed(5)}\\)</div>
+  `;
+  MathJax.typesetPromise([div]);
+}
+updateProps();
+
+// ============================================================
+// EXP GRAPH
+// ============================================================
+function drawExpGraph(){
+  const canvas = document.getElementById('expCanvas');
+  const ctx = canvas.getContext('2d');
+  const k = +document.getElementById('kSlider').value;
+  document.getElementById('kVal').textContent = k.toFixed(1);
+  const W = canvas.offsetWidth; const H = 360;
+  canvas.width = W; canvas.height = H;
+  const padL=50,padR=20,padT=20,padB=40;
+  const xMin=-3, xMax=3, yMin=0, yMax=Math.exp(k*xMax)*1.1;
+
+  function toX(v){ return padL + (v-xMin)/(xMax-xMin)*(W-padL-padR); }
+  function toY(v){ return padT + (1-(v-yMin)/(yMax-yMin))*(H-padT-padB); }
+
+  // bg
+  ctx.fillStyle='#0d1117'; ctx.fillRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='#21262d'; ctx.lineWidth=1;
+  for(let gx=Math.ceil(xMin);gx<=xMax;gx++){
+    ctx.beginPath();ctx.moveTo(toX(gx),padT);ctx.lineTo(toX(gx),H-padB);ctx.stroke();
+  }
+  // axes
+  ctx.strokeStyle='#30363d'; ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(padL,padT);ctx.lineTo(padL,H-padB);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(toX(0),padT);ctx.lineTo(toX(0),H-padB);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(padL,toY(1));ctx.lineTo(W-padR,toY(1));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(padL,toY(0));ctx.lineTo(W-padR,toY(0));ctx.stroke();
+  // labels axes
+  ctx.fillStyle='#8b949e'; ctx.font="11px 'DM Mono'"; ctx.textAlign='center';
+  for(let gx=Math.ceil(xMin);gx<=xMax;gx++){
+    ctx.fillText(gx, toX(gx), H-padB+14);
+  }
+  ctx.textAlign='right';
+  ctx.fillText('1', toX(0)-5, toY(1)+4);
+  ctx.fillText('e', toX(0)-5, toY(Math.E)+4);
+
+  function drawCurve(fn, color, dash=[]){
+    ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2.2; ctx.setLineDash(dash);
+    let first=true;
+    for(let px=padL;px<=W-padR;px+=0.5){
+      const xv = xMin + (px-padL)/(W-padL-padR)*(xMax-xMin);
+      const yv = fn(xv);
+      if(yv<yMin||yv>yMax){ first=true; continue; }
+      first ? ctx.moveTo(px,toY(yv)) : ctx.lineTo(px,toY(yv));
+      first=false;
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  if(document.getElementById('showBase').checked) drawCurve(x=>Math.exp(x),'#e3b341',[5,3]);
+  if(document.getElementById('showExp').checked) drawCurve(x=>Math.exp(k*x),'#58a6ff');
+  if(document.getElementById('showDecay').checked) drawCurve(x=>Math.exp(-k*x),'#f78166');
+
+  // legend
+  ctx.font="12px 'DM Mono'"; ctx.textAlign='left';
+  let ly=padT+16;
+  if(document.getElementById('showExp').checked){ ctx.fillStyle='#58a6ff'; ctx.fillText(`e^(${k.toFixed(1)}t)`, W-padR-90, ly); ly+=18; }
+  if(document.getElementById('showDecay').checked){ ctx.fillStyle='#f78166'; ctx.fillText(`e^(-${k.toFixed(1)}t)`, W-padR-90, ly); ly+=18; }
+  if(document.getElementById('showBase').checked){ ctx.fillStyle='#e3b341'; ctx.fillText(`e^x`, W-padR-90, ly); }
+
+  // mouse hover
+  canvas.onmousemove = function(e){
+    const rect = canvas.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const xv = xMin + (px-padL)/(W-padL-padR)*(xMax-xMin);
+    if(xv<xMin||xv>xMax){ document.getElementById('canvasInfo').textContent=''; return; }
+    let info = `t = ${xv.toFixed(2)} → `;
+    if(document.getElementById('showExp').checked) info += `e^(${k.toFixed(1)}t) ≈ ${Math.exp(k*xv).toFixed(4)}  `;
+    if(document.getElementById('showDecay').checked) info += `e^(-${k.toFixed(1)}t) ≈ ${Math.exp(-k*xv).toFixed(4)}`;
+    document.getElementById('canvasInfo').textContent = info;
+  };
+}
+window.addEventListener('load', drawExpGraph);
+window.addEventListener('resize', drawExpGraph);
+
+// ============================================================
+// SUITE GÉOMÉTRIQUE
+// ============================================================
+function updateSuite(){
+  const a = +document.getElementById('suiteASlider').value;
+  const N = +document.getElementById('suiteNSlider').value;
+  document.getElementById('suiteAVal').textContent = a.toFixed(1);
+  document.getElementById('suiteNVal').textContent = N;
+  const canvas = document.getElementById('suiteCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth; const H = 280;
+  canvas.width = W; canvas.height = H;
+  const pts = Array.from({length:N},(_,i)=>Math.exp(i*a));
+  const yMax = Math.max(...pts)*1.15;
+  const yMin = Math.min(...pts, 0);
+  const padL=55,padR=20,padT=20,padB=40;
+  function toX(i){ return padL + i/(N-1)*(W-padL-padR); }
+  function toY(v){ return padT + (1-(v-yMin)/(yMax-yMin))*(H-padT-padB); }
+  ctx.fillStyle='#0d1117'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#21262d'; ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(padL,toY(0));ctx.lineTo(W-padR,toY(0));ctx.stroke();
+  // bars
+  const barW = Math.max(4,(W-padL-padR)/N*0.6);
+  pts.forEach((v,i)=>{
+    ctx.fillStyle = a>=0 ? 'rgba(88,166,255,0.7)' : 'rgba(247,129,102,0.7)';
+    const bx=toX(i), by=toY(Math.max(v,0)), bh=Math.abs(toY(0)-toY(v));
+    ctx.fillRect(bx-barW/2, Math.min(by,toY(0)), barW, bh||2);
+  });
+  // line
+  ctx.beginPath(); ctx.strokeStyle='#e3b341'; ctx.lineWidth=1.8;
+  pts.forEach((v,i)=>{ i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v)); });
+  ctx.stroke();
+  // dots
+  pts.forEach((v,i)=>{
+    ctx.beginPath(); ctx.fillStyle='#e3b341';
+    ctx.arc(toX(i),toY(v),3.5,0,Math.PI*2); ctx.fill();
+  });
+  // labels
+  ctx.fillStyle='#8b949e'; ctx.font="11px 'DM Mono'"; ctx.textAlign='center';
+  pts.forEach((_,i)=>{ ctx.fillText(i,toX(i),H-padB+14); });
+  ctx.textAlign='right';
+  [0,...pts.filter((_,i)=>i%(Math.ceil(N/4))===0)].forEach(v=>{
+    ctx.fillText(v.toFixed(2),padL-4,toY(v)+4);
+  });
+  const q = Math.exp(a);
+  document.getElementById('suiteInfo').textContent = `u_n = e^(${a.toFixed(1)}n)  |  raison q = e^${a.toFixed(1)} ≈ ${q.toFixed(4)}  |  u_0=1, u_1≈${q.toFixed(4)}, u_2≈${(q*q).toFixed(4)}`;
+}
+window.addEventListener('load', updateSuite);
+window.addEventListener('resize', updateSuite);
+
+// ============================================================
+// CAPITAL
+// ============================================================
+function updateCapital(){
+  const C0 = +document.getElementById('capital0').value || 1000;
+  const r = +document.getElementById('tauxSlider').value;
+  document.getElementById('tauxVal').textContent = r.toFixed(1);
+  const canvas = document.getElementById('capitalCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth; const H = 260;
+  canvas.width=W; canvas.height=H;
+  const years=20, pts=Array.from({length:years+1},(_,i)=>C0*Math.exp(r/100*i));
+  drawLineChart(ctx,W,H,pts,'€',`C(t)=C₀·e^(${r.toFixed(1)}%·t)`,'#3fb950');
+  document.getElementById('capitalInfo').textContent = `Au bout de ${years} ans : ${pts[years].toFixed(2)} € (soit ×${(pts[years]/C0).toFixed(2)})`;
+}
+window.addEventListener('load', updateCapital);
+window.addEventListener('resize', updateCapital);
+
+// ============================================================
+// RADIOACTIVE
+// ============================================================
+function updateRadio(){
+  const m0 = +document.getElementById('masse0').value || 100;
+  const T = +document.getElementById('demivieSlider').value;
+  document.getElementById('demivieVal').textContent = T;
+  const lambda = Math.log(2)/T;
+  const canvas = document.getElementById('radioCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth; const H = 260;
+  canvas.width=W; canvas.height=H;
+  const tMax=T*4;
+  const pts=Array.from({length:41},(_,i)=>m0*Math.exp(-lambda*(i/40)*tMax));
+  drawLineChart(ctx,W,H,pts,'g',`m(t)=m₀·e^(-λt), T½=${T} ans`,'#f78166',tMax/40);
+  document.getElementById('radioInfo').textContent = `λ = ln(2)/T½ ≈ ${lambda.toFixed(5)} an⁻¹  |  Après ${T} ans : ${(m0*0.5).toFixed(2)} g (moitié)`;
+}
+window.addEventListener('load', updateRadio);
+window.addEventListener('resize', updateRadio);
+
+function drawLineChart(ctx,W,H,pts,unit,label,color,step=1){
+  const padL=60,padR=20,padT=25,padB=40;
+  const yMax=Math.max(...pts)*1.1, yMin=0;
+  function toX(i){ return padL+i/(pts.length-1)*(W-padL-padR); }
+  function toY(v){ return padT+(1-(v-yMin)/(yMax-yMin))*(H-padT-padB); }
+  ctx.fillStyle='#0d1117'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#21262d'; ctx.lineWidth=1;
+  for(let gy=0;gy<=4;gy++){
+    const yv=yMin+(yMax-yMin)*gy/4;
+    ctx.beginPath();ctx.moveTo(padL,toY(yv));ctx.lineTo(W-padR,toY(yv));ctx.stroke();
+  }
+  // area
+  ctx.beginPath();
+  pts.forEach((v,i)=>{ i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v)); });
+  ctx.lineTo(toX(pts.length-1),H-padB); ctx.lineTo(toX(0),H-padB);
+  ctx.closePath(); ctx.fillStyle=color+'22'; ctx.fill();
+  // line
+  ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2.2;
+  pts.forEach((v,i)=>{ i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v)); });
+  ctx.stroke();
+  // labels
+  ctx.fillStyle='#8b949e'; ctx.font="11px 'DM Mono'";
+  ctx.textAlign='center';
+  [0,Math.floor(pts.length/4),Math.floor(pts.length/2),Math.floor(3*pts.length/4),pts.length-1].forEach(i=>{
+    ctx.fillText(Math.round(i*step), toX(i), H-padB+14);
+  });
+  ctx.textAlign='right';
+  for(let gy=0;gy<=4;gy++){
+    const yv=yMin+(yMax-yMin)*gy/4;
+    ctx.fillText(yv.toFixed(0)+unit, padL-4, toY(yv)+4);
+  }
+  ctx.fillStyle=color; ctx.textAlign='left'; ctx.font="11px 'DM Mono'";
+  ctx.fillText(label, padL+5, padT+14);
+}
+
+// ============================================================
+// EULER
+// ============================================================
+function runEuler(){
+  const h = +document.getElementById('eulerH').value;
+  const bMax = +document.getElementById('eulerB').value;
+  document.getElementById('eulerHVal').textContent = h.toFixed(2);
+  document.getElementById('eulerBVal').textContent = bMax.toFixed(1);
+
+  const pts=[{x:0,y:1}];
+  let x=0, y=1;
+  while(x<bMax-1e-9){
+    y = y*(1+h); x += h;
+    if(x>bMax+h) break;
+    pts.push({x,y});
+  }
+
+  const canvas=document.getElementById('eulerCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth, H=300;
+  canvas.width=W; canvas.height=H;
+  const padL=55,padR=20,padT=20,padB=40;
+  const xMax=bMax+0.2, yMax=Math.max(Math.exp(bMax),pts[pts.length-1].y)*1.15;
+  function toX(v){ return padL+(v/(xMax))*(W-padL-padR); }
+  function toY(v){ return padT+(1-v/yMax)*(H-padT-padB); }
+  ctx.fillStyle='#0d1117'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#21262d'; ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(padL,toY(0));ctx.lineTo(W-padR,toY(0));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(toX(0),padT);ctx.lineTo(toX(0),H-padB);ctx.stroke();
+  // real exp
+  ctx.beginPath(); ctx.strokeStyle='#e3b341'; ctx.lineWidth=1.8; ctx.setLineDash([5,3]);
+  for(let px=padL;px<=W-padR;px+=0.5){
+    const xv=(px-padL)/(W-padL-padR)*xMax;
+    const yv=Math.exp(xv);
+    if(yv>yMax){ctx.setLineDash([]);break;}
+    px===padL?ctx.moveTo(px,toY(yv)):ctx.lineTo(px,toY(yv));
+  }
+  ctx.stroke(); ctx.setLineDash([]);
+  // euler approx
+  ctx.beginPath(); ctx.strokeStyle='#d2a8ff'; ctx.lineWidth=2;
+  pts.forEach((p,i)=>{ i===0?ctx.moveTo(toX(p.x),toY(p.y)):ctx.lineTo(toX(p.x),toY(p.y)); });
+  ctx.stroke();
+  // dots
+  pts.forEach(p=>{
+    ctx.beginPath();ctx.fillStyle='#d2a8ff';ctx.arc(toX(p.x),toY(p.y),3,0,Math.PI*2);ctx.fill();
+  });
+  // legend
+  ctx.font="11px 'DM Mono'"; ctx.textAlign='left';
+  ctx.fillStyle='#e3b341'; ctx.fillText('— exp(x) exact', W-padR-130, padT+16);
+  ctx.fillStyle='#d2a8ff'; ctx.fillText('— Euler approx', W-padR-130, padT+30);
+  // labels x
+  ctx.fillStyle='#8b949e'; ctx.font="11px 'DM Mono'"; ctx.textAlign='center';
+  for(let gx=0;gx<=bMax;gx+=1){
+    ctx.fillText(gx, toX(gx), H-padB+14);
+  }
+
+  // output text
+  const out = pts.map(p=>`x = ${p.x.toFixed(2)}  →  Euler: ${p.y.toFixed(5)}  |  exp(x): ${Math.exp(p.x).toFixed(5)}  |  erreur: ${Math.abs(p.y-Math.exp(p.x)).toFixed(5)}`).join('\n');
+  document.getElementById('eulerOutput').textContent = out;
+}
+window.addEventListener('load', runEuler);
+window.addEventListener('resize', runEuler);
+
+// ============================================================
+// QCM
+// ============================================================
+const questions = [
+  { q: "Quelle est la valeur de \\(e^0\\) ?", opts:["0","1","e","\\(+\\infty\\)"], ans:1,
+    expl:"Par définition, \\(\\exp(0) = 1\\)." },
+  { q: "Quelle propriété caractérise la fonction exponentielle ?", opts:["\\(f'=0\\)","\\(f'=f\\) et \\(f(0)=1\\)","\\(f'=1\\)","\\(f=f''\\)"], ans:1,
+    expl:"La fonction exponentielle est l'unique solution de \\(f' = f\\) avec \\(f(0)=1\\)." },
+  { q: "Simplifier \\(e^3 \\cdot e^{-5}\\).", opts:["\\(e^{15}\\)","\\(e^{-15}\\)","\\(e^{-2}\\)","\\(e^2\\)"], ans:2,
+    expl:"\\(e^3 \\cdot e^{-5} = e^{3+(-5)} = e^{-2}\\)." },
+  { q: "La fonction exponentielle est :", opts:["Décroissante sur \\(\\mathbb{R}\\)","Croissante sur \\((0,+\\infty)\\) seulement","Strictement croissante sur \\(\\mathbb{R}\\)","Nulle en 0"], ans:2,
+    expl:"\\(e^x > 0\\) donc \\(\\exp' = \\exp > 0\\) : la fonction est strictement croissante sur \\(\\mathbb{R}\\)." },
+  { q: "Que vaut \\(\\lim_{x\\to-\\infty} e^x\\) ?", opts:["\\(-\\infty\\)","0","1","\\(+\\infty\\)"], ans:1,
+    expl:"\\(e^x \\to 0^+\\) quand \\(x \\to -\\infty\\)." },
+  { q: "La suite \\(u_n = e^{3n}\\) est géométrique de raison :", opts:["3","\\(e^3\\)","\\(3e\\)","\\(e^{n}\\)"], ans:1,
+    expl:"\\(u_{n+1}/u_n = e^{3(n+1)}/e^{3n} = e^3\\)." },
+  { q: "Simplifier \\(\\dfrac{e^5}{e^2}\\).", opts:["\\(e^{10}\\)","\\(e^3\\)","\\(e^{7}\\)","\\(e^{-3}\\)"], ans:1,
+    expl:"\\(e^5/e^2 = e^{5-2} = e^3\\)." },
+  { q: "Parmi ces valeurs, laquelle est correcte ?", opts:["\\(e \\approx 2{,}72\\)","\\(e \\approx 3{,}14\\)","\\(e \\approx 1{,}41\\)","\\(e \\approx 0{,}37\\)"], ans:0,
+    expl:"\\(e \\approx 2{,}71828\\ldots\\)" },
+  { q: "La méthode d'Euler pour exp utilise la relation :", opts:["\\(y_{n+1}=y_n + h\\)","\\(y_{n+1}=y_n(1+h)\\)","\\(y_{n+1}=h\\cdot y_n^2\\)","\\(y_{n+1}=e^h\\)"], ans:1,
+    expl:"Puisque \\(f'=f\\), l'approximation d'Euler donne \\(y_{n+1} = y_n + h\\cdot y_n = y_n(1+h)\\)." },
+  { q: "Si une masse radioactive vérifie \\(m(t)=m_0 e^{-\\lambda t}\\), que vaut \\(m(T_{1/2})\\) ?", opts:["\\(m_0/2\\)","\\(m_0/e\\)","\\(2m_0\\)","0"], ans:0,
+    expl:"La demi-vie \\(T_{1/2} = \\ln 2/\\lambda\\), donc \\(m(T_{1/2}) = m_0 e^{-\\lambda T_{1/2}} = m_0/2\\)." },
+  { q: "Que vaut \\(e^x \\cdot e^{-x}\\) ?", opts:["0","\\(e^{x^2}\\)","1","\\(e^{2x}\\)"], ans:2,
+    expl:"\\(e^x \\cdot e^{-x} = e^{x+(-x)} = e^0 = 1\\)." },
+  { q: "\\(\\exp(2) \\cdot \\exp(3)\\) est égal à :", opts:["\\(e^5\\)","\\(e^6\\)","\\(5e\\)","\\(6e\\)"], ans:0,
+    expl:"\\(e^2 \\cdot e^3 = e^{2+3} = e^5\\)." },
+];
+
+let qcmIdx=0, qcmOrder=[], qcmScore=0, qcmTotal=0, qcmAnswered=false, qcmInterval;
+let qcmSeconds=0;
+
+function resetQcm(){
+  qcmOrder = [...Array(questions.length).keys()].sort(()=>Math.random()-0.5);
+  qcmIdx=0; qcmScore=0; qcmTotal=0; qcmAnswered=false;
+  clearInterval(qcmInterval); qcmSeconds=0;
+  qcmInterval = setInterval(()=>{ qcmSeconds++; updateTimer(); },1000);
+  updateTimer(); showQcm();
+}
+
+function updateTimer(){
+  const m=Math.floor(qcmSeconds/60), s=qcmSeconds%60;
+  document.getElementById('qcmTimer').textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function showQcm(){
+  if(qcmIdx>=qcmOrder.length){ endQcm(); return; }
+  const q=questions[qcmOrder[qcmIdx]];
+  qcmAnswered=false;
+  document.getElementById('qcmQuestion').innerHTML = `<strong>Q${qcmIdx+1}/${qcmOrder.length}</strong> &nbsp; ${q.q}`;
+  const opts=document.getElementById('qcmOptions');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='qcm-btn'; btn.innerHTML=o;
+    btn.onclick=()=>answerQcm(i);
+    opts.appendChild(btn);
+  });
+  document.getElementById('qcmFeedback').innerHTML='';
+  document.getElementById('qcmNext').style.display='none';
+  MathJax.typesetPromise([document.getElementById('qcmQuestion'),document.getElementById('qcmOptions')]);
+}
+
+function answerQcm(choice){
+  if(qcmAnswered) return;
+  qcmAnswered=true; qcmTotal++;
+  const q=questions[qcmOrder[qcmIdx]];
+  const btns=document.querySelectorAll('.qcm-btn');
+  btns.forEach((b,i)=>{
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===choice && choice!==q.ans) b.classList.add('wrong');
+    b.onclick=null;
+  });
+  const ok=choice===q.ans;
+  if(ok) qcmScore++;
+  const fb=document.getElementById('qcmFeedback');
+  fb.className='qcm-feedback '+(ok?'ok':'ko');
+  fb.innerHTML=(ok?'✓ Correct ! ':'✗ Incorrect. ')+q.expl;
+  document.getElementById('qcmScore').textContent=`Score : ${qcmScore} / ${qcmTotal}`;
+  document.getElementById('qcmNext').style.display='inline-flex';
+  MathJax.typesetPromise([fb]);
+}
+
+function nextQcm(){
+  qcmIdx++;
+  if(qcmIdx>=qcmOrder.length){ endQcm(); return; }
+  showQcm();
+}
+
+function endQcm(){
+  clearInterval(qcmInterval);
+  const pct=Math.round(qcmScore/qcmTotal*100);
+  document.getElementById('qcmQuestion').innerHTML=`🎉 QCM terminé ! Score final : <strong>${qcmScore}/${qcmTotal}</strong> (${pct}%)`;
+  document.getElementById('qcmOptions').innerHTML='';
+  document.getElementById('qcmFeedback').innerHTML='';
+  document.getElementById('qcmNext').style.display='none';
+}
+
+resetQcm();
+</script>
+</body>
+</html>
